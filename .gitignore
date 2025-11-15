@@ -1,0 +1,49 @@
+# Node
+node_modules/
+.npm/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.vite/
+.vite-cache/
+.next/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Env
+.env
+.env.*
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Local
+.local/
+
+# Vite
+*.vite.json
+vite.config.ts.*
+
+# Archives
+*.tar.gz
+
+# Server public build output (keep client/public tracked)
+server/public/

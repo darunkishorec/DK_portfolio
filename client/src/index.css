@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Project-wide palette (Dark default) */
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #5e5b5b5f;
+  --card-foreground: #FFFFFF;
+  --popover: #292929;
+  --popover-foreground: #FFFFFF;
+  --primary: #FFFFFF;
+  --primary-foreground: #292929;
+  --secondary: #616161;
+  --secondary-foreground: #FFFFFF;
+  --muted: #616161;
+  --muted-foreground: #FFFFFF;
+  --accent: #616161;
+  --accent-foreground: #FFFFFF;
+  --destructive: #616161;
+  --destructive-foreground: #FFFFFF;
+  --border: #616161;
+  --input: #616161;
+  --ring: #616161;
+  --chart-1: #FFFFFF;
+  --chart-2: #616161;
+  --chart-3: #292929;
+  --chart-4: #FFFFFF;
+  --chart-5: #616161;
+  --sidebar: #292929;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-primary-foreground: #292929;
+  --sidebar-accent: #616161;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #616161;
+  --sidebar-ring: #616161;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Georgia", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius: 0.5rem;
+}
+
+.light {
+  /* Light mode palette opposing dark defaults */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #f3f4f6; /* light gray card */
+  --card-foreground: #000000; /* pure black text */
+  --popover: #f9fafb; /* very light popover */
+  --popover-foreground: #000000;
+  --primary: #000000; /* invert of dark primary */
+  --primary-foreground: #ffffff;
+  --secondary: #e5e7eb; /* light neutral */
+  --secondary-foreground: #000000;
+  --muted: #e5e7eb;
+  --muted-foreground: #000000;
+  --accent: #000000;
+  --accent-foreground: #000000;
+  --destructive: #ef4444; /* standard red for clarity */
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #000000;
+  --chart-1: #111827; /* dark text color for contrast */
+  --chart-2: #1f2937;
+  --chart-3: #9ca3af;
+  --chart-4: #e5e7eb;
+  --chart-5: #000000;
+  --sidebar: #f3f4f6;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e5e7eb;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #000000;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary;
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) hsl(var(--background));
+  }
+}
+
+@layer components {
+  /* Glass morphism effect */
+  .glass-morphism {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    @apply bg-background bg-opacity-80 border border-border;
+  }
+
+  .light .glass-morphism {
+    @apply bg-background bg-opacity-80 border border-border;
+  }
+
+  /* Chat message styling */
+  .chat-message-user {
+    @apply bg-primary text-[color:var(--primary-foreground)];
+  }
+
+  .chat-message-assistant {
+    @apply bg-card border border-border;
+  }
+
+  .light .chat-message-assistant {
+    @apply bg-card border border-border;
+  }
+
+  /* Code block styling */
+  .code-block {
+    @apply bg-muted border border-border rounded-lg;
+  }
+
+  .light .code-block {
+    @apply bg-muted border border-border;
+  }
+
+  /* Typing indicator animation */
+  .typing-indicator {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Custom animations */
+  @keyframes fadeInUp {
+    0% { 
+      opacity: 0; 
+      transform: translateY(30px); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes bounceIn {
+    0% { 
+      opacity: 0; 
+      transform: scale(0.3); 
+    }
+    50% { 
+      opacity: 1; 
+      transform: scale(1.05); 
+    }
+    70% { 
+      transform: scale(0.9); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  @keyframes slideInRight {
+    0% { 
+      opacity: 0; 
+      transform: translateX(30px); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: translateX(0); 
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.6s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out;
+  }
+
+  /* Skill badge styling */
+  .skill-badge {
+    @apply px-3 py-2 bg-primary/10 text-primary text-sm rounded-lg border border-primary/20 hover:bg-primary/20 transition-colors duration-200;
+  }
+}
